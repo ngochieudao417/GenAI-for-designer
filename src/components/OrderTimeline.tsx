@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "@/components/icons";
 import type { Order } from "@/lib/types";
 import { ORDER_FLOW, STATUS_META } from "@/lib/status";
 import { fmtDateTime } from "@/lib/format";
@@ -28,7 +28,7 @@ export function OrderTimeline({ order }: { order: Order }) {
                 !done && !current && "border-border bg-background text-muted-foreground/60",
               )}
             >
-              {done ? <CheckIcon className="size-3" strokeWidth={3} /> : i + 1}
+              {done ? <CheckIcon className="size-3" weight="bold" /> : i + 1}
             </span>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">

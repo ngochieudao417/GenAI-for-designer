@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { BoxIcon, FactoryIcon, PackageIcon, PenSquareIcon } from "lucide-react";
+import { FactoryIcon, PackageIcon, PenSquareIcon, PhacMark } from "@/components/icons";
 import {
   Sidebar,
   SidebarContent,
@@ -57,7 +57,7 @@ export function AppSidebar() {
             <SidebarMenuButton asChild tooltip="Phác" className="h-8 w-auto gap-2 px-1.5">
               <Link href="/" onClick={close}>
                 <span className="flex size-5 items-center justify-center rounded-md bg-foreground text-background">
-                  <BoxIcon className="size-3" />
+                  <PhacMark className="size-3" />
                 </span>
                 <span className="text-[13px] font-semibold tracking-tight text-sidebar-foreground group-data-[collapsible=icon]:hidden">
                   Phác

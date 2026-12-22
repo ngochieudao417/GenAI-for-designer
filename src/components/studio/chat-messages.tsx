@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BoxIcon, ChevronDownIcon, CodeIcon, SparklesIcon } from "lucide-react";
+import { BoxIcon, ChevronDownIcon, CodeIcon, PhacMark } from "@/components/icons";
 import { ChatContainerContent, ChatContainerRoot, ChatContainerScrollAnchor } from "@/components/prompt-kit/chat-container";
 import { Message, MessageContent } from "@/components/prompt-kit/message";
 import { ScrollButton } from "@/components/prompt-kit/scroll-button";
@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
 function AgentAvatar() {
   return (
     <div className="flex h-[calc(13px*1.65)] shrink-0 items-center">
-      <div className="flex size-7 items-center justify-center rounded-lg bg-muted/60 text-muted-foreground ring-1 ring-border/50">
-        <SparklesIcon className="size-3.5" />
+      <div className="flex size-7 items-center justify-center rounded-lg bg-foreground text-background">
+        <PhacMark className="size-3.5" />
       </div>
     </div>
   );

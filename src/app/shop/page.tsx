@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { BanIcon, CheckIcon, DownloadIcon, InboxIcon, PrinterIcon, TruckIcon, XIcon } from "lucide-react";
+import { BanIcon, CheckIcon, DownloadIcon, InboxIcon, PrinterIcon, TruckIcon, XIcon } from "@/components/icons";
 import ModelViewer from "@/components/ModelViewer";
 import { SpecList } from "@/components/SpecList";
 import { StatusBadge } from "@/components/StatusBadge";

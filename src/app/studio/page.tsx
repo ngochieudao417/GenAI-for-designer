@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BoxIcon } from "lucide-react";
+import { BoxIcon } from "@/components/icons";
 import { PageHeader } from "@/components/page-frame";
 import { ChatComposer } from "@/components/chat-composer";
 import { ChatMessages } from "@/components/studio/chat-messages";

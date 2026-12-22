@@ -31,3 +31,7 @@ Change: `message.tsx` drops the Markdown and Avatar dependencies.
 ## shadcn/ui
 
 `src/components/ui/slider.tsx` and `switch.tsx` follow shadcn/ui (MIT, https://github.com/shadcn-ui/ui).
+
+## Phosphor Icons
+
+Icons come from the `@phosphor-icons/react` package (MIT, https://github.com/phosphor-icons/react), re-exported in `src/components/icons.tsx`. The Phác logo mark in that file is original.

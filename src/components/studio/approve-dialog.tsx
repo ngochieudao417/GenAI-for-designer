@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckIcon, MinusIcon, PlusIcon, QrCodeIcon, StarIcon } from "lucide-react";
+import { CheckIcon, MinusIcon, PlusIcon, QrCodeIcon, StarIcon } from "@/components/icons";
 import type { Project } from "@/lib/types";
 import { SHOPS } from "@/lib/mock";
 import { computeMetrics } from "@/lib/geometry";
@@ -105,7 +105,7 @@ export function ApproveDialog({
                         shopId === s.id ? "border-foreground bg-foreground text-background" : "border-border",
                       )}
                     >
-                      {shopId === s.id && <CheckIcon className="size-2.5" strokeWidth={3} />}
+                      {shopId === s.id && <CheckIcon className="size-2.5" weight="bold" />}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{s.name}</span>
@@ -114,7 +114,7 @@ export function ApproveDialog({
                       </span>
                     </span>
                     <span className="flex items-center gap-0.5 text-[12px] text-muted-foreground">
-                      <StarIcon className="size-3 fill-current" />
+                      <StarIcon className="size-3" weight="fill" />
                       {s.rating}
                     </span>
                   </button>

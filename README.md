@@ -50,6 +50,7 @@ src/
     ui/                # shadcn/ui lấy từ vercel/chatbot (sidebar, button, dialog, …)
     prompt-kit/        # prompt-input, message, chat-container, … từ prompt-kit
     studio/            # chat-messages, design-artifact, design-inspector, approve-dialog
+    icons.tsx          # icon Phosphor + logo Phác
     app-sidebar.tsx    # thanh bên kiểu Vercel Chatbot
     ModelCanvas.tsx    # khung xem 3D (react-three-fiber)
   lib/

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpIcon, PaperclipIcon } from "lucide-react";
+import { ArrowUpIcon, PaperclipIcon } from "@/components/icons";
 import {
   PromptInput,
   PromptInputAction,

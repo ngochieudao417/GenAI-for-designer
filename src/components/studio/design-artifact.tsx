@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon, PauseIcon, Rotate3dIcon, SlidersHorizontalIcon, XIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, DownloadIcon, PauseIcon, Rotate3dIcon, SlidersHorizontalIcon, XIcon } from "@/components/icons";
 import ModelViewer from "@/components/ModelViewer";
 import { DesignInspector, isDirty, useMetrics } from "@/components/studio/design-inspector";
 import { Button } from "@/components/ui/button";

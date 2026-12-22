@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MessageSquareIcon, PackageCheckIcon, TruckIcon } from "lucide-react";
+import { MessageSquareIcon, PackageCheckIcon, TruckIcon } from "@/components/icons";
 import ModelViewer from "@/components/ModelViewer";
 import { OrderTimeline } from "@/components/OrderTimeline";
 import { StatusBadge } from "@/components/StatusBadge";

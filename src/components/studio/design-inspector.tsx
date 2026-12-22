@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { CircleCheckIcon, RotateCcwIcon, TriangleAlertIcon } from "lucide-react";
+import { CircleCheckIcon, RotateCcwIcon, TriangleAlertIcon } from "@/components/icons";
 import type { Material, Project } from "@/lib/types";
 import { COLORS, TEMPLATES } from "@/lib/templates";
 import { BED, computeMetrics } from "@/lib/geometry";
