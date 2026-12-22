@@ -69,6 +69,10 @@ src/
 - Mã VietQR: hoa văn minh họa, không quét được. Bản thật dùng payOS hoặc SePay.
 - Xưởng, mã vận đơn, khách hàng: dữ liệu mẫu, không phải thật.
 
+## Backend
+
+Kiến trúc backend và DB schema đề xuất: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
 ## Bước tiếp theo gợi ý
 
 1. API FastAPI + worker build123d trong sandbox, trả về STL/GLB.
