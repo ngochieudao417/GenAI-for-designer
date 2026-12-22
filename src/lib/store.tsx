@@ -87,7 +87,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         patchProject(id, (p) => ({
           ...p,
           activeVersionN: 1,
-          versions: [{ id: uid("v"), n: 1, ...design, note: "Bản đầu tiên do agent dựng", author: "agent", createdAt: now() }],
+          versions: [{ id: uid("v"), n: 1, ...design, note: "Bản đầu", author: "agent", createdAt: now() }],
           messages: [
             ...p.messages,
             {
@@ -192,7 +192,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           {
             id: uid("m"),
             role: "agent",
-            text: "Mình đã lưu phần bạn chỉnh tay thành phiên bản mới và chạy lại kiểm tra in.",
+            text: "Đã lưu phần bạn chỉnh thành phiên bản mới.",
             versionN: n,
             changes: diffs,
             code: generateCode(p.template, p.working),
@@ -264,13 +264,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         hours: m.hours * quantity,
         shopId,
         status: "sent",
-        customer: { name: "Khách demo", city: shop?.city ?? "Hà Nội" },
+        customer: { name: "Bạn", city: shop?.city ?? "Hà Nội" },
         events: [
           { status: "draft", at: first?.createdAt ?? t, note: "Phiên bản 1" },
           ...(p.versions.length > 1
             ? [{ status: "revising" as const, at: p.versions[1].createdAt, note: `${p.versions.length - 1} lần chỉnh sửa` }]
             : []),
-          { status: "approved", at: t, note: `Chốt phiên bản ${v.n} · thanh toán VietQR (mô phỏng)` },
+          { status: "approved", at: t, note: `Chốt phiên bản ${v.n}, đã thanh toán qua VietQR` },
           { status: "sent", at: t, note: `Gửi ${shop?.name ?? "xưởng"}` },
         ],
       };
@@ -284,7 +284,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           {
             id: uid("m"),
             role: "agent",
-            text: `Đã chốt phiên bản ${v.n} và gửi file in cho ${shop?.name ?? "xưởng"}. Mã đơn ${code}. Bạn theo dõi tiến độ ở mục Đơn hàng nhé.`,
+            text: `Đã chốt phiên bản ${v.n} và gửi file in cho ${shop?.name ?? "xưởng"}. Mã đơn ${code}. Tiến độ xem ở mục Đơn hàng.`,
             createdAt: t,
           },
         ],

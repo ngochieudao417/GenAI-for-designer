@@ -56,7 +56,7 @@ export function ChatComposer({
       />
       <PromptInputActions className="justify-between px-3 pb-3">
         <div className="flex items-center gap-1">
-          <PromptInputAction tooltip="Đính kèm ảnh tham khảo (chưa có trong prototype)">
+          <PromptInputAction tooltip="Đính kèm ảnh (sắp có)">
             <button
               type="button"
               className="flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"

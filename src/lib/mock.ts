@@ -2,9 +2,9 @@ import type { Order, Project, Shop } from "./types";
 import { TEMPLATES, generateCode } from "./templates";
 
 export const SHOPS: Shop[] = [
-  { id: "shop-hn", name: "Xưởng In Mẫu Cầu Giấy", city: "Hà Nội", printers: "6 máy FDM · Bambu, Prusa", rating: 4.8 },
-  { id: "shop-hcm", name: "Xưởng In Mẫu Quận 7", city: "TP.HCM", printers: "4 máy FDM · Creality K1", rating: 4.6 },
-  { id: "shop-dn", name: "Xưởng In Mẫu Hải Châu", city: "Đà Nẵng", printers: "3 máy FDM · Prusa MK4", rating: 4.7 },
+  { id: "shop-hn", name: "In 3D Cầu Giấy", city: "Hà Nội", printers: "6 máy FDM · Bambu, Prusa", rating: 4.8 },
+  { id: "shop-hcm", name: "In 3D Quận 7", city: "TP.HCM", printers: "4 máy FDM · Creality K1", rating: 4.6 },
+  { id: "shop-dn", name: "In 3D Hải Châu", city: "Đà Nẵng", printers: "3 máy FDM · Prusa MK4", rating: 4.7 },
 ];
 
 const stand = TEMPLATES["phone-stand"].defaults;
@@ -33,7 +33,7 @@ export const SEED_PROJECTS: Project[] = [
       {
         id: "m2",
         role: "agent",
-        text: "Mình dựng bản đầu: đế 90 mm, tựa lưng nghiêng 65° để xem video thoải mái, có khe luồn cáp sạc ở gờ trước. In FDM bằng PLA, không cần support.",
+        text: "Bản đầu: đế 90 mm, tựa lưng nghiêng 65° để xem video, có khe luồn cáp sạc ở gờ trước. In PLA, không cần support.",
         versionN: 1,
         changes: ["Rộng 80 mm", "Góc 65°", "Khe cáp 14 mm"],
         code: generateCode("phone-stand", v1),
@@ -43,7 +43,7 @@ export const SEED_PROJECTS: Project[] = [
       {
         id: "m4",
         role: "agent",
-        text: "Đã nới rộng lên 92 mm (máy có ốp khoảng 82 mm, chừa 10 mm) và giảm góc xuống 60°.",
+        text: "Nới lên 92 mm cho vừa máy có ốp, góc giảm còn 60°.",
         versionN: 2,
         changes: ["Rộng 80 → 92 mm", "Góc 65° → 60°"],
         code: generateCode("phone-stand", v2),
@@ -53,7 +53,7 @@ export const SEED_PROJECTS: Project[] = [
       {
         id: "m6",
         role: "agent",
-        text: "Đổi sang PLA đen và tăng độ dày thành lên 4.6 mm cho cứng hơn. Nếu bạn ưng thì bấm Duyệt để chốt và chọn xưởng in.",
+        text: "Đổi sang PLA đen, thành dày lên 4.6 mm. Ưng rồi thì bấm Duyệt và đặt in.",
         versionN: 3,
         changes: ["Màu cam → đen", "Độ dày 4 → 4.6 mm"],
         code: generateCode("phone-stand", v3),
@@ -79,7 +79,7 @@ export const SEED_PROJECTS: Project[] = [
       {
         id: "pm2",
         role: "agent",
-        text: "Đây là hộp bút lục giác Ø75 × 100 mm, thành 2.4 mm, đáy 3 mm. In PLA xanh lá khoảng 1 tiếng.",
+        text: "Hộp bút lục giác Ø75 × 100 mm, thành 2.4 mm, đáy 3 mm. In PLA xanh lá mất khoảng 1 tiếng.",
         versionN: 1,
         changes: ["Lục giác", "Ø75 × 100 mm"],
         code: generateCode("pen-holder", { params: { ...TEMPLATES["pen-holder"].defaults }, color: "#10b981", material: "PLA" }),
@@ -105,7 +105,7 @@ export const SEED_PROJECTS: Project[] = [
       {
         id: "hm2",
         role: "agent",
-        text: "Móc vươn 45 mm vừa quai tai nghe chụp tai, 2 lỗ vít bắt cạnh bàn. Dùng PETG để chịu lực tốt hơn PLA.",
+        text: "Móc vươn 45 mm, vừa quai tai nghe chụp tai, 2 lỗ vít bắt cạnh bàn. Dùng PETG vì chịu lực tốt hơn PLA.",
         versionN: 1,
         changes: ["Vươn 45 mm", "PETG xám"],
         createdAt: "2026-12-16T03:00:30.000Z",
@@ -129,11 +129,11 @@ export const SEED_ORDERS: Order[] = [
     hours: 3.4,
     shopId: "shop-hn",
     status: "printing",
-    customer: { name: "Khách demo", city: "Hà Nội" },
+    customer: { name: "Bạn", city: "Hà Nội" },
     events: [
       { status: "draft", at: "2026-12-19T08:00:30.000Z", note: "Phiên bản 1" },
-      { status: "approved", at: "2026-12-19T08:05:00.000Z", note: "Thanh toán VietQR (mô phỏng)" },
-      { status: "sent", at: "2026-12-19T08:05:10.000Z", note: "Gửi Xưởng In Mẫu Cầu Giấy" },
+      { status: "approved", at: "2026-12-19T08:05:00.000Z", note: "Đã thanh toán qua VietQR" },
+      { status: "sent", at: "2026-12-19T08:05:10.000Z", note: "Gửi In 3D Cầu Giấy" },
       { status: "printing", at: "2026-12-19T09:30:00.000Z", note: "Máy #3 · PLA xanh lá" },
     ],
   },
@@ -152,11 +152,11 @@ export const SEED_ORDERS: Order[] = [
     shopId: "shop-hn",
     status: "shipped",
     tracking: "GHN-8K2P-41X7",
-    customer: { name: "Khách demo", city: "Hà Nội" },
+    customer: { name: "Bạn", city: "Hà Nội" },
     events: [
       { status: "draft", at: "2026-12-16T03:00:30.000Z", note: "Phiên bản 1" },
-      { status: "approved", at: "2026-12-16T03:02:00.000Z", note: "Thanh toán VietQR (mô phỏng)" },
-      { status: "sent", at: "2026-12-16T03:02:10.000Z", note: "Gửi Xưởng In Mẫu Cầu Giấy" },
+      { status: "approved", at: "2026-12-16T03:02:00.000Z", note: "Đã thanh toán qua VietQR" },
+      { status: "sent", at: "2026-12-16T03:02:10.000Z", note: "Gửi In 3D Cầu Giấy" },
       { status: "printing", at: "2026-12-16T05:00:00.000Z" },
       { status: "shipped", at: "2026-12-17T02:30:00.000Z", note: "GHN · mã GHN-8K2P-41X7" },
     ],
@@ -178,8 +178,8 @@ export const SEED_ORDERS: Order[] = [
     events: [
       { status: "draft", at: "2026-12-22T01:40:00.000Z", note: "Phiên bản 1" },
       { status: "revising", at: "2026-12-22T01:46:00.000Z", note: "Phiên bản 2: rộng 118 mm" },
-      { status: "approved", at: "2026-12-22T01:50:00.000Z", note: "Thanh toán VietQR (mô phỏng)" },
-      { status: "sent", at: "2026-12-22T01:50:12.000Z", note: "Gửi Xưởng In Mẫu Cầu Giấy" },
+      { status: "approved", at: "2026-12-22T01:50:00.000Z", note: "Đã thanh toán qua VietQR" },
+      { status: "sent", at: "2026-12-22T01:50:12.000Z", note: "Gửi In 3D Cầu Giấy" },
     ],
   },
   {
@@ -199,7 +199,7 @@ export const SEED_ORDERS: Order[] = [
     customer: { name: "Anh Minh", city: "Hà Nội" },
     events: [
       { status: "draft", at: "2026-12-10T04:00:00.000Z" },
-      { status: "approved", at: "2026-12-10T04:10:00.000Z", note: "Thanh toán VietQR (mô phỏng)" },
+      { status: "approved", at: "2026-12-10T04:10:00.000Z", note: "Đã thanh toán qua VietQR" },
       { status: "sent", at: "2026-12-10T04:10:08.000Z" },
       { status: "printing", at: "2026-12-10T07:00:00.000Z" },
       { status: "shipped", at: "2026-12-11T03:00:00.000Z", note: "GHTK · mã GHTK-55102" },

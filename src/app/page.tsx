@@ -50,7 +50,7 @@ export default function Home() {
               transition={{ delay: 0.22, duration: 0.5, ease }}
               className="mt-3 text-sm text-muted-foreground/80"
             >
-              Mô tả món đồ, agent dựng mẫu 3D tham số. Ưng thì duyệt, xưởng in và giao tận nơi.
+              Tả món đồ bạn cần, Phác dựng mẫu 3D để bạn chỉnh rồi đặt in.
             </motion.p>
           </div>
 

@@ -145,13 +145,13 @@ export function AppSidebar() {
       <SidebarFooter className="border-t border-sidebar-border pt-2 pb-3">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton className="h-10" tooltip="Khách demo">
+            <SidebarMenuButton className="h-10" tooltip="Tài khoản">
               <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-neutral-300 to-neutral-500 text-[10px] font-semibold text-white">
-                KD
+                B
               </span>
               <span className="flex min-w-0 flex-col leading-tight">
-                <span className="truncate text-[13px] font-medium text-sidebar-foreground">Khách demo</span>
-                <span className="truncate text-[11px] text-sidebar-foreground/50">Prototype · dữ liệu giả</span>
+                <span className="truncate text-[13px] font-medium text-sidebar-foreground">Bạn</span>
+                <span className="truncate text-[11px] text-sidebar-foreground/50">Tài khoản dùng thử</span>
               </span>
             </SidebarMenuButton>
           </SidebarMenuItem>

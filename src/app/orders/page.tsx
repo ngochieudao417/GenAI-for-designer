@@ -40,8 +40,8 @@ export default function Orders() {
   const shop = SHOPS.find((s) => s.id === order?.shopId);
 
   const demoNext: Partial<Record<OrderStatus, [OrderStatus, string]>> = {
-    sent: ["printing", "Xưởng đã nhận đơn và bắt đầu in (mô phỏng)"],
-    printing: ["shipped", "Bàn giao GHN (mô phỏng)"],
+    sent: ["printing", "Xưởng đã nhận đơn"],
+    printing: ["shipped", "Đã giao cho GHN"],
   };
 
   return (
@@ -127,14 +127,14 @@ export default function Orders() {
                         variant="ghost"
                         size="sm"
                         className="border border-dashed border-border text-muted-foreground"
-                        title="Chỉ có trong prototype để mô phỏng bước tiếp theo"
+                        title="Chỉ có ở bản demo"
                         onClick={() => {
                           const [s, note] = demoNext[order.status]!;
                           const tracking = `GHN-DEMO-${order.code.slice(3)}`;
                           advanceOrder(order.id, s, s === "shipped" ? { note: `${note} · mã ${tracking}`, tracking } : { note });
                         }}
                       >
-                        Mô phỏng bước tiếp
+                        Bước tiếp (demo)
                       </Button>
                     )}
                   </div>

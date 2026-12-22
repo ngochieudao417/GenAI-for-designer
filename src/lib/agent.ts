@@ -133,22 +133,22 @@ export function mockAgent(template: TemplateId, cur: DesignState, input: string)
       next: null,
       changes: [],
       text:
-        "Mình chưa rõ bạn muốn sửa phần nào. Bạn thử nói cụ thể hơn, ví dụ “rộng hơn”, “nghiêng 60 độ”, “dày hơn cho chắc”, “màu đen” hoặc “dùng PETG”. Bạn cũng có thể kéo thanh tham số bên phải.",
+        "Mình chưa hiểu bạn muốn sửa chỗ nào. Thử nói kiểu “rộng hơn”, “nghiêng 60 độ”, “màu đen”, hoặc kéo thanh tham số bên phải.",
     };
   }
 
   const wall = params[wallKey] as number;
-  const warn = wall < 1 ? " Lưu ý: thành dưới 1.0 mm có thể in không chắc trên máy FDM." : "";
+  const warn = wall < 1 ? " Thành mỏng dưới 1 mm, in ra dễ gãy." : "";
   return {
     next: { params, color, material },
     changes,
-    text: `Đã cập nhật theo góp ý của bạn và chạy lại kiểm tra in.${warn} Xem bản mới bên cạnh nhé.`,
+    text: `Xong, bản mới ở bên phải.${warn}`,
   };
 }
 
 export function firstDesignText(template: TemplateId) {
   const def = TEMPLATES[template];
-  return `Mình chọn mẫu “${def.name}” và dựng bản đầu với thông số chuẩn. Mô hình kín, vừa bàn in 220 × 220 mm. Bạn cứ góp ý bằng lời hoặc kéo thanh tham số, mình sẽ sửa.`;
+  return `Bản đầu của ${def.name.toLowerCase()} đây. Muốn sửa gì cứ nói, hoặc kéo thanh tham số bên phải.`;
 }
 
 export const COLOR_OPTIONS = COLORS;

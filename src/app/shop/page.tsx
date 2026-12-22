@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { BanIcon, CheckIcon, DownloadIcon, InboxIcon, PrinterIcon, TruckIcon, XIcon } from "@/components/icons";
+import { BanIcon, CheckIcon, ChevronDownIcon, DownloadIcon, FactoryIcon, InboxIcon, PrinterIcon, TruckIcon, XIcon } from "@/components/icons";
 import ModelViewer from "@/components/ModelViewer";
 import { SpecList } from "@/components/SpecList";
 import { StatusBadge } from "@/components/StatusBadge";
 import { PageHeader, Surface } from "@/components/page-frame";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useStore } from "@/lib/store";
 import { SHOPS } from "@/lib/mock";
 import { downloadStl } from "@/lib/exportStl";
@@ -183,11 +183,17 @@ export default function ShopPortal() {
           right={
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm">
-                  Xem như: {shop.name}
+                <Button variant="ghost" size="sm" className="gap-2 px-2">
+                  <span className="flex size-5 items-center justify-center rounded-md bg-muted text-muted-foreground">
+                    <FactoryIcon className="size-3" />
+                  </span>
+                  {shop.name}
+                  <ChevronDownIcon className="size-3 text-muted-foreground" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" className="min-w-52">
+                <DropdownMenuLabel className="text-[11px] font-normal text-muted-foreground">Đổi xưởng (bản demo)</DropdownMenuLabel>
+                <DropdownMenuSeparator />
                 {SHOPS.map((s) => (
                   <DropdownMenuItem
                     key={s.id}
@@ -195,8 +201,13 @@ export default function ShopPortal() {
                       setShopId(s.id);
                       setSelected(null);
                     }}
+                    className="justify-between text-[13px]"
                   >
-                    {s.name}
+                    <span>
+                      {s.name}
+                      <span className="ml-1.5 text-muted-foreground">{s.city}</span>
+                    </span>
+                    {s.id === shopId && <CheckIcon className="size-3.5" />}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuContent>

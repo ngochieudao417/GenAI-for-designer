@@ -172,10 +172,10 @@ export function ApproveDialog({
               <p className="mt-1 text-[12px] text-muted-foreground">Nội dung chuyển khoản: PHAC {project.id.slice(-6).toUpperCase()}</p>
             </div>
             <p className="mx-auto max-w-sm rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-[12px] text-amber-700 dark:text-amber-400">
-              Mã minh họa, không quét được. Bản thật tạo mã VietQR qua payOS hoặc SePay và tự xác nhận khi tiền về.
+              Bản demo: mã này không quét được.
             </p>
             <Button className="h-10 w-full rounded-xl" onClick={() => onConfirm(shopId, qty)}>
-              Mô phỏng: đã nhận tiền
+              Tôi đã chuyển khoản
             </Button>
             <button onClick={() => setStep("review")} className="text-[12px] text-muted-foreground hover:text-foreground">
               Quay lại
