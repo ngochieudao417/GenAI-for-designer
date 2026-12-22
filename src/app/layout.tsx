@@ -1,24 +1,11 @@
 import type { Metadata } from "next";
-import { Be_Vietnam_Pro, JetBrains_Mono, Lora } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
-import { AppShell } from "@/components/AppShell";
+import { Shell } from "@/components/shell";
 
-const sans = Be_Vietnam_Pro({
-  variable: "--font-sans-vn",
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const serif = Lora({
-  variable: "--font-serif-vn",
-  subsets: ["latin", "vietnamese"],
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono-vn",
-  subsets: ["latin", "vietnamese"],
-});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin", "vietnamese"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "vietnamese"] });
 
 export const metadata: Metadata = {
   title: "Phác · Agent thiết kế in 3D",
@@ -27,10 +14,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="vi" className={`${sans.variable} ${serif.variable} ${mono.variable} h-full antialiased`}>
+    <html lang="vi" className={`${geist.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="h-full">
         <StoreProvider>
-          <AppShell>{children}</AppShell>
+          <Shell>{children}</Shell>
         </StoreProvider>
       </body>
     </html>

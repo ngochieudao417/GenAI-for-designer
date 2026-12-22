@@ -1,157 +1,158 @@
 "use client";
 
 import { useState } from "react";
-import { Ban, CircleCheck, Download, Inbox, Printer, Truck, X } from "lucide-react";
+import { BanIcon, CheckIcon, DownloadIcon, InboxIcon, PrinterIcon, TruckIcon, XIcon } from "lucide-react";
 import ModelViewer from "@/components/ModelViewer";
 import { SpecList } from "@/components/SpecList";
 import { StatusBadge } from "@/components/StatusBadge";
+import { PageHeader, Surface } from "@/components/page-frame";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { useStore } from "@/lib/store";
 import { SHOPS } from "@/lib/mock";
-import { TEMPLATES } from "@/lib/templates";
 import { downloadStl } from "@/lib/exportStl";
 import { fmtDateTime, fmtHours, fmtNum, fmtVnd } from "@/lib/format";
 import type { Order } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 const COLUMNS = [
-  { key: "new", title: "Đơn mới", icon: Inbox, match: (o: Order) => o.status === "sent" },
-  { key: "printing", title: "Đang in", icon: Printer, match: (o: Order) => o.status === "printing" },
-  { key: "done", title: "Đã bàn giao", icon: Truck, match: (o: Order) => o.status === "shipped" || o.status === "delivered" },
+  { key: "new", title: "Đơn mới", icon: InboxIcon, match: (o: Order) => o.status === "sent" },
+  { key: "printing", title: "Đang in", icon: PrinterIcon, match: (o: Order) => o.status === "printing" },
+  { key: "done", title: "Đã bàn giao", icon: TruckIcon, match: (o: Order) => o.status === "shipped" || o.status === "delivered" },
 ];
-
 const DECLINE_REASONS = ["Hết nhựa màu này", "Máy đang kín lịch", "Kích thước vượt máy"];
+const CARRIERS = ["GHN", "GHTK", "Viettel Post"];
 
 function JobDetail({ order, onClose }: { order: Order; onClose: () => void }) {
   const { advanceOrder, declineOrder } = useStore();
-  const [carrier, setCarrier] = useState("GHN");
+  const [carrier, setCarrier] = useState(CARRIERS[0]);
   const [tracking, setTracking] = useState("");
   const [declining, setDeclining] = useState(false);
   const fileName = `${order.code}-${order.template}-v${order.versionN}.stl`;
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-start justify-between gap-3 border-b border-stone-200 p-4">
-        <div className="min-w-0">
-          <p className="font-mono text-xs text-stone-500">{order.code}</p>
-          <h2 className="truncate text-base font-semibold text-stone-900">{order.title}</h2>
-          <div className="mt-1">
-            <StatusBadge status={order.status} />
-          </div>
+      <div className="flex h-[calc(3.5rem+1px)] shrink-0 items-center gap-3 border-b border-border/50 px-4">
+        <Button variant="ghost" size="icon-sm" onClick={onClose} aria-label="Đóng">
+          <XIcon />
+        </Button>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-semibold tracking-tight">{order.title}</p>
+          <p className="font-mono text-[11px] text-muted-foreground">{order.code}</p>
         </div>
-        <button onClick={onClose} className="rounded-md p-1.5 text-stone-500 hover:bg-stone-100 lg:hidden" aria-label="Đóng">
-          <X className="h-5 w-5" />
-        </button>
+        <StatusBadge status={order.status} />
       </div>
       <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">
-        <div className="h-56">
+        <div className="h-52 bg-gradient-to-b from-muted/30 to-muted/70">
           <ModelViewer template={order.template} design={order.design} compact />
         </div>
-        <div className="space-y-4 p-4">
+        <div className="space-y-4 p-4 text-[13px]">
           <button
             onClick={() => downloadStl(order.template, order.design, fileName)}
-            className="flex w-full items-center gap-3 rounded-xl border border-stone-200 bg-stone-50 p-3 text-left transition hover:bg-stone-100"
+            className="flex w-full items-center gap-3 rounded-xl border border-border/60 px-3 py-2.5 text-left transition-colors hover:bg-muted/40"
           >
-            <Download className="h-5 w-5 text-stone-600" />
-            <div className="min-w-0">
-              <p className="truncate font-mono text-xs font-medium text-stone-800">{fileName}</p>
-              <p className="text-[11px] text-stone-500">File STL đã kiểm tra kín, đơn vị mm</p>
-            </div>
+            <span className="flex size-8 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+              <DownloadIcon className="size-4" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate font-mono text-[12px] font-medium">{fileName}</span>
+              <span className="block text-[11px] text-muted-foreground">File STL đã kiểm tra kín, đơn vị mm</span>
+            </span>
           </button>
           <SpecList template={order.template} design={order.design} />
-          <div className="grid grid-cols-3 gap-2 text-center">
+          <div className="grid grid-cols-3 gap-2">
             {[
               ["Số lượng", `${order.quantity} cái`],
               ["Nhựa", `${fmtNum(order.grams, 0)} g`],
               ["Ước tính", fmtHours(order.hours)],
             ].map(([k, v]) => (
-              <div key={k} className="rounded-lg bg-stone-50 p-2">
-                <p className="text-[11px] text-stone-500">{k}</p>
-                <p className="text-sm font-semibold tabular-nums">{v}</p>
+              <div key={k} className="rounded-lg bg-muted/50 px-2.5 py-2">
+                <p className="text-[11px] text-muted-foreground">{k}</p>
+                <p className="mt-0.5 text-[12.5px] font-medium tabular-nums">{v}</p>
               </div>
             ))}
           </div>
-          <div className="rounded-xl border border-stone-200 p-3 text-sm">
-            <p className="text-xs text-stone-500">Giao đến</p>
-            <p className="font-medium text-stone-900">
-              {order.customer.name} · {order.customer.city}
-            </p>
-            <p className="mt-2 text-xs text-stone-500">Xưởng nhận (sau phí nền tảng 15%)</p>
-            <p className="font-medium tabular-nums text-stone-900">{fmtVnd(Math.round((order.price * 0.85) / 1000) * 1000)}</p>
+          <div className="flex justify-between rounded-xl border border-border/50 px-3 py-2.5">
+            <div>
+              <p className="text-[11px] text-muted-foreground">Giao đến</p>
+              <p className="font-medium">
+                {order.customer.name} · {order.customer.city}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="text-[11px] text-muted-foreground">Xưởng nhận (sau phí 15%)</p>
+              <p className="font-medium tabular-nums">{fmtVnd(Math.round((order.price * 0.85) / 1000) * 1000)}</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <div className="border-t border-stone-200 p-4">
+      <div className="shrink-0 border-t border-border/50 p-4">
         {order.status === "sent" &&
           (declining ? (
-            <div className="space-y-2">
-              <p className="text-sm font-medium text-stone-800">Lý do từ chối</p>
+            <div className="space-y-1.5">
+              <p className="mb-2 text-[12px] font-medium text-muted-foreground">Lý do từ chối</p>
               {DECLINE_REASONS.map((r) => (
-                <button
+                <Button
                   key={r}
+                  variant="outline"
+                  className="w-full justify-start"
                   onClick={() => {
                     declineOrder(order.id, r);
                     setDeclining(false);
                     onClose();
                   }}
-                  className="w-full rounded-lg border border-stone-200 px-3 py-2 text-left text-sm text-stone-700 hover:bg-stone-50"
                 >
                   {r}
-                </button>
+                </Button>
               ))}
-              <button onClick={() => setDeclining(false)} className="w-full pt-1 text-xs text-stone-500">
+              <Button variant="ghost" size="sm" className="w-full text-muted-foreground" onClick={() => setDeclining(false)}>
                 Quay lại
-              </button>
+              </Button>
             </div>
           ) : (
             <div className="flex gap-2">
-              <button
-                onClick={() => setDeclining(true)}
-                className="flex items-center gap-1.5 rounded-lg border border-stone-200 px-3 py-2 text-sm text-stone-700 hover:bg-stone-50"
-              >
-                <Ban className="h-4 w-4" /> Từ chối
-              </button>
-              <button
-                onClick={() => advanceOrder(order.id, "printing", { note: "Xưởng đã nhận đơn, bắt đầu in" })}
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-orange-600 px-3 py-2 text-sm font-semibold text-white hover:bg-orange-700"
-              >
-                <Printer className="h-4 w-4" /> Nhận đơn & bắt đầu in
-              </button>
+              <Button variant="outline" onClick={() => setDeclining(true)}>
+                <BanIcon /> Từ chối
+              </Button>
+              <Button className="flex-1" onClick={() => advanceOrder(order.id, "printing", { note: "Xưởng đã nhận đơn, bắt đầu in" })}>
+                <PrinterIcon /> Nhận đơn và bắt đầu in
+              </Button>
             </div>
           ))}
         {order.status === "printing" && (
           <div className="space-y-2">
-            <p className="text-sm font-medium text-stone-800">In xong? Bàn giao vận chuyển</p>
+            <p className="text-[12px] font-medium text-muted-foreground">In xong? Bàn giao vận chuyển</p>
             <div className="flex gap-2">
-              <select
-                value={carrier}
-                onChange={(e) => setCarrier(e.target.value)}
-                className="rounded-lg border border-stone-200 bg-white px-2 text-sm"
-              >
-                <option>GHN</option>
-                <option>GHTK</option>
-                <option>Viettel Post</option>
-              </select>
-              <input
-                value={tracking}
-                onChange={(e) => setTracking(e.target.value.toUpperCase())}
-                placeholder="Mã vận đơn"
-                className="min-w-0 flex-1 rounded-lg border border-stone-200 bg-white px-3 py-2 font-mono text-sm outline-none focus:border-stone-400"
-              />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" className="w-28 justify-between">
+                    {carrier}
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  {CARRIERS.map((c) => (
+                    <DropdownMenuItem key={c} onSelect={() => setCarrier(c)}>
+                      {c}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <Input value={tracking} onChange={(e) => setTracking(e.target.value.toUpperCase())} placeholder="Mã vận đơn" className="font-mono" />
             </div>
-            <button
+            <Button
+              className="w-full"
               disabled={!tracking.trim()}
-              onClick={() =>
-                advanceOrder(order.id, "shipped", { note: `${carrier} · mã ${tracking.trim()}`, tracking: tracking.trim() })
-              }
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-stone-900 px-3 py-2 text-sm font-semibold text-white hover:bg-stone-800 disabled:bg-stone-300"
+              onClick={() => advanceOrder(order.id, "shipped", { note: `${carrier} · mã ${tracking.trim()}`, tracking: tracking.trim() })}
             >
-              <CircleCheck className="h-4 w-4" /> Hoàn tất & bàn giao
-            </button>
+              <CheckIcon /> Hoàn tất và bàn giao
+            </Button>
           </div>
         )}
         {(order.status === "shipped" || order.status === "delivered") && (
-          <p className="flex items-center gap-2 text-sm text-stone-600">
-            <Truck className="h-4 w-4 text-teal-600" />
+          <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
+            <TruckIcon className="size-4" />
             {order.status === "delivered" ? "Khách đã nhận hàng" : `Đang giao · ${order.tracking}`}
           </p>
         )}
@@ -168,106 +169,102 @@ export default function ShopPortal() {
   const mine = orders.filter((o) => o.shopId === shopId && ["sent", "printing", "shipped", "delivered"].includes(o.status));
   const sel = mine.find((o) => o.id === selected);
   const revenue = mine.filter((o) => o.status === "shipped" || o.status === "delivered").reduce((s, o) => s + o.price * 0.85, 0);
+  const stats: [string, string | number][] = [
+    ["Đơn mới", mine.filter((o) => o.status === "sent").length],
+    ["Đang in", mine.filter((o) => o.status === "printing").length],
+    ["Đã bàn giao", mine.filter((o) => o.status === "shipped" || o.status === "delivered").length],
+    ["Doanh thu sau phí", fmtVnd(Math.round(revenue / 1000) * 1000)],
+  ];
 
   return (
-    <div className="flex h-full flex-col lg:flex-row">
-      <div className="min-w-0 flex-1 overflow-y-auto px-5 py-8">
-        <div className="mx-auto max-w-5xl">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-orange-700">Cổng xưởng in</p>
-              <h1 className="mt-1 font-serif text-3xl tracking-tight text-stone-900">{shop.name}</h1>
-              <p className="mt-1 text-sm text-stone-500">
+    <div className="flex h-full flex-row overflow-hidden bg-sidebar">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <PageHeader
+          right={
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="outline" size="sm">
+                  Xem như: {shop.name}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                {SHOPS.map((s) => (
+                  <DropdownMenuItem
+                    key={s.id}
+                    onSelect={() => {
+                      setShopId(s.id);
+                      setSelected(null);
+                    }}
+                  >
+                    {s.name}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          }
+        >
+          <span className="text-[13px] font-medium">Cổng xưởng in</span>
+        </PageHeader>
+        <Surface>
+          <div className="scrollbar-thin min-h-0 flex-1 overflow-y-auto">
+            <div className="mx-auto max-w-5xl p-4 md:p-6">
+              <h1 className="text-xl font-semibold tracking-tight">{shop.name}</h1>
+              <p className="mt-1 text-[13px] text-muted-foreground">
                 {shop.city} · {shop.printers}
               </p>
-            </div>
-            <select
-              value={shopId}
-              onChange={(e) => {
-                setShopId(e.target.value);
-                setSelected(null);
-              }}
-              className="rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm"
-              aria-label="Đổi xưởng (demo)"
-            >
-              {SHOPS.map((s) => (
-                <option key={s.id} value={s.id}>
-                  Xem như: {s.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {[
-              ["Đơn mới", mine.filter((o) => o.status === "sent").length],
-              ["Đang in", mine.filter((o) => o.status === "printing").length],
-              ["Đã bàn giao", mine.filter((o) => o.status === "shipped" || o.status === "delivered").length],
-              ["Doanh thu (sau phí)", fmtVnd(Math.round(revenue / 1000) * 1000)],
-            ].map(([k, v]) => (
-              <div key={k as string} className="rounded-xl border border-stone-200 bg-white p-4">
-                <p className="text-xs text-stone-500">{k}</p>
-                <p className="mt-1 text-xl font-semibold tabular-nums text-stone-900">{v}</p>
+              <div className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {stats.map(([k, v]) => (
+                  <div key={k} className="rounded-xl border border-border/50 px-3.5 py-3">
+                    <p className="text-[11px] text-muted-foreground">{k}</p>
+                    <p className="mt-1 text-lg font-semibold tracking-tight tabular-nums">{v}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+              <div className="mt-6 grid gap-3 md:grid-cols-3">
+                {COLUMNS.map(({ key, title, icon: Icon, match }) => {
+                  const items = mine.filter(match);
+                  return (
+                    <div key={key} className="rounded-xl bg-muted/40 p-2">
+                      <div className="mb-2 flex items-center gap-2 px-1.5 pt-1">
+                        <Icon className="size-3.5 text-muted-foreground" />
+                        <h2 className="text-[12px] font-medium">{title}</h2>
+                        <span className="ml-auto text-[11px] tabular-nums text-muted-foreground">{items.length}</span>
+                      </div>
+                      <div className="space-y-1.5">
+                        {items.map((o) => (
+                          <button
+                            key={o.id}
+                            onClick={() => setSelected(o.id)}
+                            className={cn(
+                              "fade-up w-full rounded-lg border bg-card px-3 py-2.5 text-left shadow-[var(--shadow-card)] transition-all hover:-translate-y-px hover:shadow-[var(--shadow-float)]",
+                              selected === o.id ? "border-foreground/30" : "border-border/50",
+                            )}
+                          >
+                            <div className="flex items-center justify-between">
+                              <span className="font-mono text-[11px] text-muted-foreground">{o.code}</span>
+                              <span className="size-2.5 rounded-full ring-1 ring-black/10" style={{ background: o.design.color }} />
+                            </div>
+                            <p className="mt-1 truncate text-[13px] font-medium">{o.title}</p>
+                            <p className="mt-0.5 text-[11px] text-muted-foreground">
+                              {o.quantity} cái · {o.design.material} · {fmtNum(o.grams, 0)} g · {fmtDateTime(o.events[o.events.length - 1].at)}
+                            </p>
+                          </button>
+                        ))}
+                        {items.length === 0 && <p className="px-3 py-6 text-center text-[12px] text-muted-foreground/60">Trống</p>}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
-
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {COLUMNS.map(({ key, title, icon: Icon, match }) => {
-              const items = mine.filter(match);
-              return (
-                <div key={key} className="rounded-2xl bg-stone-200/40 p-3">
-                  <div className="mb-3 flex items-center gap-2 px-1">
-                    <Icon className="h-4 w-4 text-stone-500" />
-                    <h2 className="text-sm font-semibold text-stone-800">{title}</h2>
-                    <span className="ml-auto rounded-full bg-white px-2 text-xs tabular-nums text-stone-500">{items.length}</span>
-                  </div>
-                  <div className="space-y-2">
-                    {items.map((o) => (
-                      <button
-                        key={o.id}
-                        onClick={() => setSelected(o.id)}
-                        className={`animate-rise w-full rounded-xl border bg-white p-3 text-left shadow-sm transition hover:shadow-md ${
-                          selected === o.id ? "border-orange-400 ring-2 ring-orange-100" : "border-stone-200"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="font-mono text-[11px] text-stone-500">{o.code}</span>
-                          <span className="h-3 w-3 rounded-full border border-black/10" style={{ background: o.design.color }} />
-                        </div>
-                        <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-stone-900">
-                          <span>{TEMPLATES[o.template].emoji}</span>
-                          <span className="truncate">{o.title}</span>
-                        </p>
-                        <p className="mt-1 text-xs text-stone-500">
-                          {o.quantity} cái · {o.design.material} · {fmtNum(o.grams, 0)} g
-                        </p>
-                        <p className="mt-1 text-[11px] text-stone-400">{fmtDateTime(o.events[o.events.length - 1].at)}</p>
-                      </button>
-                    ))}
-                    {items.length === 0 && (
-                      <p className="rounded-xl border border-dashed border-stone-300 px-3 py-6 text-center text-xs text-stone-400">Trống</p>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        </Surface>
       </div>
-
-      <aside
-        className={`${sel ? "fixed inset-0 z-40 bg-white lg:static lg:z-auto" : "hidden lg:flex"} flex-col border-stone-200 lg:h-full lg:w-[380px] lg:shrink-0 lg:border-l lg:bg-white`}
-      >
-        {sel ? (
+      {sel && (
+        <aside className="fixed inset-0 z-40 bg-background lg:static lg:z-auto lg:h-full lg:w-[380px] lg:shrink-0 lg:border-l lg:border-border/50">
           <JobDetail key={sel.id} order={sel} onClose={() => setSelected(null)} />
-        ) : (
-          <div className="flex h-full flex-col items-center justify-center p-8 text-center">
-            <Printer className="h-8 w-8 text-stone-300" />
-            <p className="mt-3 text-sm text-stone-500">Chọn một đơn để xem file in, thông số và cập nhật tiến độ.</p>
-          </div>
-        )}
-      </aside>
+        </aside>
+      )}
     </div>
   );
 }

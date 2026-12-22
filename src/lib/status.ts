@@ -14,7 +14,7 @@ export const STATUS_META: Record<
   OrderStatus,
   { label: string; desc: string; tone: string; dot: string }
 > = {
-  draft: { label: "Bản nháp", desc: "Agent dựng bản thiết kế đầu tiên", tone: "bg-stone-100 text-stone-700", dot: "bg-stone-400" },
+  draft: { label: "Bản nháp", desc: "Agent dựng bản thiết kế đầu tiên", tone: "bg-stone-100 text-stone-700", dot: "bg-neutral-400" },
   revising: { label: "Đang chỉnh sửa", desc: "Khách góp ý, agent sửa thiết kế", tone: "bg-amber-50 text-amber-800", dot: "bg-amber-500" },
   approved: { label: "Đã duyệt", desc: "Khách chốt phiên bản và thanh toán", tone: "bg-violet-50 text-violet-700", dot: "bg-violet-500" },
   sent: { label: "Đã gửi xưởng", desc: "File in và thông số đã gửi cho xưởng", tone: "bg-sky-50 text-sky-700", dot: "bg-sky-500" },

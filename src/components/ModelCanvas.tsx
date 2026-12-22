@@ -30,10 +30,10 @@ export default function ModelCanvas({
       shadows
       dpr={[1, 2]}
       camera={{ position: compact ? [170, 140, 190] : [210, 170, 240], fov: 32, near: 1, far: 5000 }}
-      gl={{ antialias: true, preserveDrawingBuffer: true }}
+      gl={{ antialias: true, alpha: true, preserveDrawingBuffer: true }}
     >
-      <color attach="background" args={["#f4f2ee"]} />
-      <hemisphereLight args={["#ffffff", "#d6d3d1", 0.9]} />
+      
+      <hemisphereLight args={["#ffffff", "#d4d4d4", 0.9]} />
       <directionalLight
         position={[150, 260, 120]}
         intensity={1.6}
@@ -54,16 +54,16 @@ export default function ModelCanvas({
             position={[0, 0, 0]}
             cellSize={10}
             cellThickness={0.6}
-            cellColor="#d6d3d1"
+            cellColor="#d4d4d4"
             sectionSize={50}
             sectionThickness={1.1}
-            sectionColor="#a8a29e"
+            sectionColor="#a3a3a3"
             fadeDistance={900}
             infiniteGrid={false}
           />
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.2, 0]} receiveShadow>
             <planeGeometry args={[BED.x, BED.y]} />
-            <meshStandardMaterial color="#ebe8e3" />
+            <meshStandardMaterial color="#efefef" />
           </mesh>
         </>
       )}

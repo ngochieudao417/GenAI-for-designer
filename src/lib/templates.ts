@@ -31,6 +31,7 @@ export interface TemplateDef {
 }
 
 export const COLORS: { value: string; label: string }[] = [
+  { value: "#52525b", label: "Than chì" },
   { value: "#f97316", label: "Cam" },
   { value: "#f5f5f4", label: "Trắng" },
   { value: "#27272a", label: "Đen" },

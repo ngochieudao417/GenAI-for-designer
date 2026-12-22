@@ -6,6 +6,8 @@ Giao diện mẫu (Next.js App Router + TypeScript) cho luồng:
 
 Toàn bộ chạy bằng **dữ liệu giả trong trình duyệt**, chưa có backend. Tên "Phác" chỉ là tên tạm.
 
+Giao diện dựa trên [vercel/chatbot](https://github.com/vercel/chatbot) (Apache 2.0: theme, thanh bên, các thành phần shadcn/ui) và [prompt-kit](https://github.com/ibelick/prompt-kit) (MIT: ô nhập, tin nhắn, khung chat). Xem `THIRD_PARTY_NOTICES.md`.
+
 ## Chạy thử
 
 ```bash
@@ -22,7 +24,7 @@ Cần Node 20 trở lên.
 | Đường dẫn | Nội dung |
 |---|---|
 | `/` | Trang chủ kiểu chat: ô mô tả, gợi ý mẫu, các thiết kế gần đây |
-| `/studio` | Chat với agent + khung xem 3D (react-three-fiber) + thanh kéo tham số, màu, vật liệu, kiểm tra in được, ước tính giá, lịch sử phiên bản, nút **Duyệt & đặt in** (chọn xưởng, số lượng, VietQR minh họa) |
+| `/studio` | Chat bên trái, bảng mẫu 3D bên phải (kiểu "artifact" của Vercel Chatbot): khung xem 3D, thanh kéo tham số, màu, vật liệu, kiểm tra in được, ước tính giá, chuyển qua lại giữa các phiên bản, khôi phục bản cũ, nút **Duyệt và đặt in** (chọn xưởng, số lượng, VietQR minh họa) |
 | `/orders` | Danh sách đơn và dòng thời gian: Bản nháp → Đang chỉnh sửa → Đã duyệt → Đã gửi xưởng → Đang in → Đang giao → Đã nhận hàng |
 | `/shop` | Cổng xưởng in: bảng Đơn mới / Đang in / Đã bàn giao, tải file STL, nhận hoặc từ chối đơn, nhập mã vận đơn |
 
@@ -44,7 +46,12 @@ Mỗi lần sửa tạo một phiên bản mới kèm đoạn mã build123d minh
 ```
 src/
   app/                 # các trang: /, /studio, /orders, /shop
-  components/          # AppShell, ModelCanvas (R3F), timeline, studio/*
+  components/
+    ui/                # shadcn/ui lấy từ vercel/chatbot (sidebar, button, dialog, …)
+    prompt-kit/        # prompt-input, message, chat-container, … từ prompt-kit
+    studio/            # chat-messages, design-artifact, design-inspector, approve-dialog
+    app-sidebar.tsx    # thanh bên kiểu Vercel Chatbot
+    ModelCanvas.tsx    # khung xem 3D (react-three-fiber)
   lib/
     templates.ts       # 3 mẫu tham số: giá đỡ điện thoại, hộp bút, móc treo
     geometry.ts        # dựng mô hình three.js, tính thể tích, kích thước, giá ước tính

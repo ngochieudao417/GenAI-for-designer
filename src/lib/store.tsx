@@ -22,6 +22,7 @@ interface Store {
   setWorking: (patch: Partial<DesignState>) => void;
   saveWorkingAsVersion: () => void;
   restoreVersion: (n: number) => void;
+  restoreAsLatest: (n: number) => void;
   approve: (shopId: string, quantity: number) => string | null;
   advanceOrder: (orderId: string, status: OrderStatus, extra?: { note?: string; tracking?: string }) => void;
   declineOrder: (orderId: string, reason: string) => void;
@@ -75,7 +76,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         createdAt: now(),
         status: "draft",
         activeVersionN: 0,
-        working: { params: { ...TEMPLATES[template].defaults }, color: "#f97316", material: "PLA" },
+        working: { params: { ...TEMPLATES[template].defaults }, color: "#52525b", material: "PLA" },
         versions: [],
         messages: [userMsg],
       };
@@ -213,6 +214,29 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [currentId, patchProject],
   );
 
+  const restoreAsLatest = useCallback(
+    (n: number) => {
+      patchProject(currentId, (p) => {
+        const v = p.versions.find((x) => x.n === n);
+        if (!v) return p;
+        const next = p.versions.length + 1;
+        const design = { params: { ...v.params }, color: v.color, material: v.material };
+        return {
+          ...p,
+          status: p.status === "approved" ? p.status : "revising",
+          working: design,
+          activeVersionN: next,
+          versions: [...p.versions, { id: uid("v"), n: next, ...design, note: `Khôi phục từ phiên bản ${n}`, author: "user", createdAt: now() }],
+          messages: [
+            ...p.messages,
+            { id: uid("m"), role: "agent", text: `Đã khôi phục phiên bản ${n} thành phiên bản mới nhất.`, versionN: next, createdAt: now() },
+          ],
+        };
+      });
+    },
+    [currentId, patchProject],
+  );
+
   const approve = useCallback(
     (shopId: string, quantity: number) => {
       const p = projects.find((x) => x.id === currentId);
@@ -314,11 +338,12 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setWorking,
       saveWorkingAsVersion,
       restoreVersion,
+      restoreAsLatest,
       approve,
       advanceOrder,
       declineOrder,
     }),
-    [projects, orders, currentId, thinking, createProject, sendMessage, setWorking, saveWorkingAsVersion, restoreVersion, approve, advanceOrder, declineOrder],
+    [projects, orders, currentId, thinking, createProject, sendMessage, setWorking, saveWorkingAsVersion, restoreVersion, restoreAsLatest, approve, advanceOrder, declineOrder],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
