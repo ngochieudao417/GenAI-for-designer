@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Phác: prototype frontend cho agent thiết kế in 3D
 
-## Getting Started
+Giao diện mẫu (Next.js App Router + TypeScript) cho luồng:
 
-First, run the development server:
+**khách mô tả → agent xuất thiết kế → khách góp ý → agent sửa → khách duyệt → gửi xưởng in → xưởng in xong → giao hàng**
+
+Toàn bộ chạy bằng **dữ liệu giả trong trình duyệt**, chưa có backend. Tên "Phác" chỉ là tên tạm.
+
+## Chạy thử
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+# hoặc
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Cần Node 20 trở lên.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Các trang
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Đường dẫn | Nội dung |
+|---|---|
+| `/` | Trang chủ kiểu chat: ô mô tả, gợi ý mẫu, các thiết kế gần đây |
+| `/studio` | Chat với agent + khung xem 3D (react-three-fiber) + thanh kéo tham số, màu, vật liệu, kiểm tra in được, ước tính giá, lịch sử phiên bản, nút **Duyệt & đặt in** (chọn xưởng, số lượng, VietQR minh họa) |
+| `/orders` | Danh sách đơn và dòng thời gian: Bản nháp → Đang chỉnh sửa → Đã duyệt → Đã gửi xưởng → Đang in → Đang giao → Đã nhận hàng |
+| `/shop` | Cổng xưởng in: bảng Đơn mới / Đang in / Đã bàn giao, tải file STL, nhận hoặc từ chối đơn, nhập mã vận đơn |
 
-## Learn More
+Mọi thay đổi (duyệt ở studio, nhận đơn ở cổng xưởng, …) dùng chung một store phía client nên phản ánh ngay sang các trang khác. Tải lại trang sẽ về dữ liệu mẫu ban đầu.
 
-To learn more about Next.js, take a look at the following resources:
+## Agent giả lập
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`src/lib/agent.ts` đọc góp ý tiếng Việt bằng luật đơn giản, ví dụ:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- "rộng hơn", "cao hơn", "dày hơn cho chắc", "mỏng hơn"
+- "nghiêng 60 độ", "bỏ khe cáp" (giá đỡ điện thoại)
+- "lục giác", "tròn" (hộp bút) · "3 lỗ", "vươn xa hơn" (móc treo)
+- "màu đen", "xanh lá", "dùng PETG"
 
-## Deploy on Vercel
+Mỗi lần sửa tạo một phiên bản mới kèm đoạn mã build123d minh họa (`generateCode` trong `src/lib/templates.ts`). Bản thật sẽ thay bằng LLM sinh mã CAD và chạy trên server.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Cấu trúc
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/                 # các trang: /, /studio, /orders, /shop
+  components/          # AppShell, ModelCanvas (R3F), timeline, studio/*
+  lib/
+    templates.ts       # 3 mẫu tham số: giá đỡ điện thoại, hộp bút, móc treo
+    geometry.ts        # dựng mô hình three.js, tính thể tích, kích thước, giá ước tính
+    agent.ts           # agent giả lập
+    store.tsx          # state phía client (React context)
+    mock.ts            # dữ liệu mẫu: dự án, đơn, xưởng
+    exportStl.ts       # xuất STL ngay trong trình duyệt
+```
+
+## Phần còn là giả
+
+- Agent: luật từ khóa, chưa gọi LLM, chưa chạy build123d thật.
+- Kiểm tra in được và giá: ước tính từ thể tích mô hình three.js; bản thật lấy từ slicer CLI.
+- Mã VietQR: hoa văn minh họa, không quét được. Bản thật dùng payOS hoặc SePay.
+- Xưởng, mã vận đơn, khách hàng: dữ liệu mẫu, không phải thật.
+
+## Bước tiếp theo gợi ý
+
+1. API FastAPI + worker build123d trong sandbox, trả về STL/GLB.
+2. Thay `mockAgent` bằng LLM gọi tool "sửa tham số / sửa mã CAD".
+3. Lưu dự án, phiên bản, đơn vào Postgres; file lên S3/R2.
+4. Webhook thanh toán VietQR và vận chuyển (GHN/GHTK).
