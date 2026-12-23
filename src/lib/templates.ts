@@ -110,10 +110,25 @@ export const TEMPLATES: Record<TemplateId, TemplateDef> = {
     ],
     defaults: { plateHeight: 80, plateWidth: 30, reach: 35, thickness: 6, holes: 2 },
   },
+  "spur-gear": {
+    id: "spur-gear",
+    name: "Bánh răng trụ",
+    short: "Bánh răng",
+    emoji: "⚙️",
+    wallKey: "thickness",
+    params: [
+      { key: "teeth", label: "Số răng", kind: "range", min: 8, max: 60, step: 1, unit: "răng" },
+      { key: "module", label: "Module", kind: "range", min: 1, max: 3, step: 0.25, unit: "mm" },
+      { key: "thickness", label: "Bề dày", kind: "range", min: 3, max: 20, step: 0.5, unit: "mm" },
+      { key: "bore", label: "Đường kính lỗ trục", kind: "range", min: 2, max: 12, step: 0.5, unit: "mm" },
+    ],
+    defaults: { teeth: 20, module: 2, thickness: 6, bore: 5 },
+  },
 };
 
 export function guessTemplate(prompt: string): TemplateId {
   const p = prompt.toLowerCase();
+  if (/(bánh răng|banh rang|gear|nhông|nhong)/.test(p)) return "spur-gear";
   if (/(bút|but|pen|cốc|cup|lọ)/.test(p)) return "pen-holder";
   if (/(móc|moc|hook|treo)/.test(p)) return "wall-hook";
   return "phone-stand";
@@ -169,6 +184,21 @@ with BuildPart() as cup:
         extrude(amount=BASE)
 
 export_stl(cup.part, "pen_holder.stl")`;
+  }
+  if (template === "spur-gear") {
+    return `from build123d import *
+from bd_warehouse.gear import SpurGear
+
+TEETH   = ${p.teeth}
+MODULE  = ${n(p.module)}      # mm
+T       = ${n(p.thickness)}       # bề dày
+BORE    = ${n(p.bore)}       # lỗ trục
+
+with BuildPart() as gear:
+    SpurGear(module=MODULE, tooth_count=TEETH, pressure_angle=20, root_fillet=MODULE * 0.25, thickness=T)
+    Hole(radius=BORE / 2)
+
+export_stl(gear.part, "spur_gear.stl")`;
   }
   return `from build123d import *
 

@@ -69,7 +69,7 @@ export default function Studio() {
             }}
           />
           <div className="mx-auto w-full max-w-3xl px-2 pb-3 md:px-4 md:pb-4">
-            {!locked && (
+            {!locked && project.versions.length > 0 && (
               <div className="no-scrollbar mb-2 flex gap-1.5 overflow-x-auto">
                 {QUICK.map((q) => (
                   <PromptSuggestion

@@ -6,6 +6,14 @@
  */
 export {
   ArrowUp as ArrowUpIcon,
+  Circuitry as CircuitryIcon,
+  ClockCounterClockwise as ClockIcon,
+  Cpu as CpuIcon,
+  FolderSimple as FolderIcon,
+  Gear as GearIcon,
+  Toolbox as ToolboxIcon,
+  UsersThree as UsersIcon,
+  SquaresFour as TemplatesIcon,
   ArrowsClockwise as Rotate3dIcon,
   ArrowCounterClockwise as RotateCcwIcon,
   CaretDown as ChevronDownIcon,

@@ -1,4 +1,5 @@
-export type TemplateId = "phone-stand" | "pen-holder" | "wall-hook";
+export type TemplateId = "phone-stand" | "pen-holder" | "wall-hook" | "spur-gear";
+export type CategoryId = "print3d" | "arduino" | "circuit" | "mechanical" | "product";
 export type Material = "PLA" | "PETG";
 export type ParamValue = number | boolean;
 export type Params = Record<string, ParamValue>;
@@ -33,6 +34,9 @@ export interface Project {
   id: string;
   title: string;
   template: TemplateId;
+  category?: CategoryId;
+  /** Người chia sẻ dự án (mục "Chia sẻ với tôi") */
+  sharedBy?: string;
   prompt: string;
   versions: Version[];
   activeVersionN: number;

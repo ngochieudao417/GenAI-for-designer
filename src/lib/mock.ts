@@ -207,3 +207,123 @@ export const SEED_ORDERS: Order[] = [
     ],
   },
 ];
+
+const gear = TEMPLATES["spur-gear"].defaults;
+
+/** Dự án người khác chia sẻ (mục "Chia sẻ với tôi") */
+export const SHARED_PROJECTS: Project[] = [
+  {
+    id: "p-shared-gear",
+    title: "Bánh răng cho xe robot",
+    template: "spur-gear",
+    category: "mechanical",
+    sharedBy: "Quang",
+    prompt: "Bánh răng 24 răng module 1.5 cho xe robot, lỗ trục 5 mm",
+    createdAt: "2026-12-20T09:00:00.000Z",
+    status: "revising",
+    activeVersionN: 2,
+    working: { params: { ...gear, teeth: 24, module: 1.5, bore: 5 }, color: "#27272a", material: "PETG" },
+    versions: [
+      { id: "v-sg1", n: 1, params: { ...gear }, color: "#27272a", material: "PLA", note: "Bản đầu", author: "agent", createdAt: "2026-12-20T09:00:30.000Z" },
+      { id: "v-sg2", n: 2, params: { ...gear, teeth: 24, module: 1.5, bore: 5 }, color: "#27272a", material: "PETG", note: "24 răng, module 1.5, PETG", author: "agent", createdAt: "2026-12-20T09:06:00.000Z" },
+    ],
+    messages: [
+      { id: "sg-m1", role: "user", text: "Bánh răng 24 răng module 1.5 cho xe robot, lỗ trục 5 mm", createdAt: "2026-12-20T09:00:00.000Z" },
+      { id: "sg-m2", role: "agent", text: "Bánh răng 24 răng, module 1.5, lỗ trục 5 mm. Dùng PETG cho bền khi chạy lâu.", versionN: 2, changes: ["24 răng", "Module 1.5", "PETG"], createdAt: "2026-12-20T09:06:00.000Z" },
+    ],
+  },
+  {
+    id: "p-shared-stand",
+    title: "Giá đỡ máy tính bảng phòng họp",
+    template: "phone-stand",
+    category: "print3d",
+    sharedBy: "Lan",
+    prompt: "Giá đỡ máy tính bảng cho phòng họp, màu trắng",
+    createdAt: "2026-12-18T02:00:00.000Z",
+    status: "draft",
+    activeVersionN: 1,
+    working: { params: { ...stand, width: 118, backHeight: 135, angle: 70, thickness: 5 }, color: "#f5f5f4", material: "PETG" },
+    versions: [
+      { id: "v-ss1", n: 1, params: { ...stand, width: 118, backHeight: 135, angle: 70, thickness: 5 }, color: "#f5f5f4", material: "PETG", note: "Rộng 118 mm, góc 70°", author: "agent", createdAt: "2026-12-18T02:00:40.000Z" },
+    ],
+    messages: [
+      { id: "ss-m1", role: "user", text: "Giá đỡ máy tính bảng cho phòng họp, màu trắng", createdAt: "2026-12-18T02:00:00.000Z" },
+      { id: "ss-m2", role: "agent", text: "Bản đầu: rộng 118 mm, tựa cao 135 mm, dựng 70° cho dễ nhìn khi họp.", versionN: 1, createdAt: "2026-12-18T02:00:40.000Z" },
+    ],
+  },
+];
+
+export interface CommunityTemplate {
+  id: string;
+  title: string;
+  author: string;
+  uses: number;
+  category: import("./types").CategoryId;
+  template: import("./types").TemplateId;
+  prompt: string;
+  design: import("./types").DesignState;
+}
+
+/** Mẫu cộng đồng (mục "Mẫu"): người dùng chia sẻ để người khác lấy ý tưởng */
+export const COMMUNITY_TEMPLATES: CommunityTemplate[] = [
+  {
+    id: "t-gear-20",
+    title: "Bánh răng 20 răng cho động cơ N20",
+    author: "@makerhanoi",
+    uses: 312,
+    category: "mechanical",
+    template: "spur-gear",
+    prompt: "Bánh răng 20 răng module 1 cho trục động cơ N20 (3 mm)",
+    design: { params: { ...gear, teeth: 20, module: 1, thickness: 5, bore: 3 }, color: "#e11d48", material: "PETG" },
+  },
+  {
+    id: "t-stand-desk",
+    title: "Giá đỡ điện thoại có khe sạc",
+    author: "@phac",
+    uses: 1204,
+    category: "print3d",
+    template: "phone-stand",
+    prompt: "Giá đỡ điện thoại để bàn có khe luồn cáp sạc, nghiêng 62 độ",
+    design: { params: { ...stand, angle: 62 }, color: "#0ea5e9", material: "PLA" },
+  },
+  {
+    id: "t-pen-oct",
+    title: "Cốc bút bát giác",
+    author: "@deskgoods",
+    uses: 486,
+    category: "print3d",
+    template: "pen-holder",
+    prompt: "Cốc đựng bút bát giác cao 110 mm",
+    design: { params: { ...TEMPLATES["pen-holder"].defaults, sides: 8, height: 110 }, color: "#f5f5f4", material: "PLA" },
+  },
+  {
+    id: "t-hook-bag",
+    title: "Móc treo túi cạnh bàn",
+    author: "@tuan.prints",
+    uses: 227,
+    category: "print3d",
+    template: "wall-hook",
+    prompt: "Móc treo túi bắt vít cạnh bàn, vươn 50 mm, 3 lỗ vít",
+    design: { params: { ...TEMPLATES["wall-hook"].defaults, reach: 50, holes: 3, thickness: 7 }, color: "#27272a", material: "PETG" },
+  },
+  {
+    id: "t-gear-big",
+    title: "Bánh răng 48 răng giảm tốc",
+    author: "@robotclub",
+    uses: 158,
+    category: "mechanical",
+    template: "spur-gear",
+    prompt: "Bánh răng 48 răng module 1.5 để giảm tốc, lỗ trục 8 mm",
+    design: { params: { ...gear, teeth: 48, module: 1.5, thickness: 6, bore: 8 }, color: "#10b981", material: "PETG" },
+  },
+  {
+    id: "t-stand-tab",
+    title: "Giá đỡ máy tính bảng dựng đứng",
+    author: "@phac",
+    uses: 640,
+    category: "print3d",
+    template: "phone-stand",
+    prompt: "Giá đỡ máy tính bảng dựng đứng, rộng 120 mm",
+    design: { params: { ...stand, width: 120, backHeight: 135, angle: 74, thickness: 5 }, color: "#52525b", material: "PETG" },
+  },
+];

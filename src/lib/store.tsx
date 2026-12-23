@@ -1,8 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from "react";
-import type { DesignState, Message, Order, OrderStatus, Project, TemplateId } from "./types";
-import { SEED_ORDERS, SEED_PROJECTS, SHOPS } from "./mock";
+import type { CategoryId, DesignState, Message, Order, OrderStatus, Project, TemplateId } from "./types";
+import { LIVE_CATEGORIES, categoryOf } from "./categories";
+import { SEED_ORDERS, SEED_PROJECTS, SHARED_PROJECTS, SHOPS } from "./mock";
 import { TEMPLATES, generateCode, guessTemplate } from "./templates";
 import { firstDesignText, mockAgent } from "./agent";
 import { computeMetrics } from "./geometry";
@@ -17,7 +18,7 @@ interface Store {
   currentId: string;
   thinking: string | null;
   setCurrent: (id: string) => void;
-  createProject: (prompt: string, template?: TemplateId) => string;
+  createProject: (prompt: string, opts?: { template?: TemplateId; category?: CategoryId; design?: DesignState }) => string;
   sendMessage: (text: string) => void;
   setWorking: (patch: Partial<DesignState>) => void;
   saveWorkingAsVersion: () => void;
@@ -38,7 +39,7 @@ const titleFrom = (prompt: string, template: TemplateId) => {
 };
 
 export function StoreProvider({ children }: { children: React.ReactNode }) {
-  const [projects, setProjects] = useState<Project[]>(SEED_PROJECTS);
+  const [projects, setProjects] = useState<Project[]>([...SEED_PROJECTS, ...SHARED_PROJECTS]);
   const [orders, setOrders] = useState<Order[]>(SEED_ORDERS);
   const [currentId, setCurrentId] = useState<string>(SEED_PROJECTS[0].id);
   const [thinking, setThinking] = useState<string | null>(null);
@@ -64,24 +65,47 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const createProject = useCallback(
-    (prompt: string, forced?: TemplateId) => {
-      const template = forced ?? guessTemplate(prompt);
+    (prompt: string, opts?: { template?: TemplateId; category?: CategoryId; design?: DesignState }) => {
+      const category = opts?.category ?? "print3d";
+      const cat = categoryOf(category);
+      const template = opts?.template ?? cat.template ?? guessTemplate(prompt);
+      const live = LIVE_CATEGORIES.includes(category);
       const id = uid("p");
       const userMsg: Message = { id: uid("m"), role: "user", text: prompt, createdAt: now() };
       const project: Project = {
         id,
         title: titleFrom(prompt, template),
         template,
+        category,
         prompt,
         createdAt: now(),
         status: "draft",
         activeVersionN: 0,
-        working: { params: { ...TEMPLATES[template].defaults }, color: "#52525b", material: "PLA" },
+        working: opts?.design
+          ? { ...opts.design, params: { ...opts.design.params } }
+          : { params: { ...TEMPLATES[template].defaults }, color: "#52525b", material: "PLA" },
         versions: [],
         messages: [userMsg],
       };
       setProjects((ps) => [project, ...ps]);
       setCurrentId(id);
+      if (!live) {
+        simulate(["Đang đọc yêu cầu…"], () => {
+          patchProject(id, (p) => ({
+            ...p,
+            messages: [
+              ...p.messages,
+              {
+                id: uid("m"),
+                role: "agent",
+                text: `Agent cho mảng ${cat.label} chưa có trong bản demo này. Hiện mới chạy được In 3D và Phụ tùng cơ khí, bạn chọn một trong hai ở trang chủ để thử nhé.`,
+                createdAt: now(),
+              },
+            ],
+          }));
+        });
+        return id;
+      }
       simulate(["Đang đọc yêu cầu…", "Đang viết mã CAD (build123d)…", "Đang kiểm tra khả năng in…"], () => {
         const design = project.working;
         patchProject(id, (p) => ({
@@ -123,6 +147,15 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setProjects((ps) =>
           ps.map((p) => {
             if (p.id !== id) return p;
+            if (p.category && !LIVE_CATEGORIES.includes(p.category)) {
+              return {
+                ...p,
+                messages: [
+                  ...p.messages,
+                  { id: uid("m"), role: "agent", text: `Bản demo chưa có agent cho mảng ${categoryOf(p.category).label}, nên mình chưa sửa được.`, createdAt: now() },
+                ],
+              };
+            }
             const res = mockAgent(p.template, p.working, text);
             if (!res.next) {
               return { ...p, messages: [...p.messages, { id: uid("m"), role: "agent", text: res.text, createdAt: now() }] };

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { FactoryIcon, PackageIcon, PenSquareIcon, PhacMark } from "@/components/icons";
 import {
   Sidebar,
@@ -9,7 +9,6 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuBadge,
@@ -20,30 +19,10 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { useStore } from "@/lib/store";
-import type { Project } from "@/lib/types";
-
-const NOW = () => Date.now();
-
-function groupProjects(list: Project[]) {
-  const day = 86_400_000;
-  const now = NOW();
-  const groups: { label: string; items: Project[] }[] = [
-    { label: "Hôm nay", items: [] },
-    { label: "7 ngày qua", items: [] },
-    { label: "Cũ hơn", items: [] },
-  ];
-  for (const p of list) {
-    const last = p.messages[p.messages.length - 1]?.createdAt ?? p.createdAt;
-    const age = now - new Date(last).getTime();
-    groups[age < day ? 0 : age < 7 * day ? 1 : 2].items.push(p);
-  }
-  return groups.filter((g) => g.items.length);
-}
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const router = useRouter();
-  const { projects, orders, currentId, setCurrent } = useStore();
+  const { orders } = useStore();
   const { setOpenMobile } = useSidebar();
   const close = () => setOpenMobile(false);
   const pendingShop = orders.filter((o) => o.status === "sent").length;
@@ -111,35 +90,6 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
 
-        {groupProjects(projects).map((g) => (
-          <SidebarGroup key={g.label} className="group-data-[collapsible=icon]:hidden">
-            <SidebarGroupLabel className="text-[11px] text-sidebar-foreground/40">{g.label}</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {g.items.map((p) => (
-                  <SidebarMenuItem key={p.id}>
-                    <SidebarMenuButton
-                      isActive={pathname.startsWith("/studio") && p.id === currentId}
-                      onClick={() => {
-                        setCurrent(p.id);
-                        router.push("/studio");
-                        close();
-                      }}
-                      className="h-8 text-[13px] text-sidebar-foreground/80"
-                    >
-                      <span className="truncate">{p.title}</span>
-                    </SidebarMenuButton>
-                    {p.status === "approved" && (
-                      <SidebarMenuBadge>
-                        <span className="size-1.5 rounded-full bg-emerald-500" title="Đã duyệt" />
-                      </SidebarMenuBadge>
-                    )}
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        ))}
       </SidebarContent>
 
       <SidebarFooter className="border-t border-sidebar-border pt-2 pb-3">

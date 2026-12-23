@@ -21,3 +21,12 @@ export const fmtHours = (h: number) => {
   const mm = Math.round((h - hh) * 60);
   return hh > 0 ? `${hh} giờ ${mm} phút` : `${mm} phút`;
 };
+
+export const fmtAgo = (iso: string) => {
+  const s = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  if (s < 60) return "vừa xong";
+  if (s < 3600) return `${Math.floor(s / 60)} phút trước`;
+  if (s < 86400) return `${Math.floor(s / 3600)} giờ trước`;
+  if (s < 7 * 86400) return `${Math.floor(s / 86400)} ngày trước`;
+  return fmtDateTime(iso);
+};

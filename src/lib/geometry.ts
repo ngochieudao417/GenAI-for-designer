@@ -135,6 +135,46 @@ function buildWallHook(d: DesignState) {
   return g;
 }
 
+function buildSpurGear(d: DesignState) {
+  const p = d.params as Record<string, number>;
+  const z = Math.round(p.teeth);
+  const m = p.module;
+  const rp = (m * z) / 2; // bán kính vòng chia
+  const ra = rp + m; // đỉnh răng
+  const rf = Math.max(rp - 1.25 * m, p.bore / 2 + 1.5); // chân răng
+  const shape = new THREE.Shape();
+  const step = (Math.PI * 2) / z;
+  // răng dạng hình thang gần đúng biên dạng thân khai
+  for (let i = 0; i < z; i++) {
+    const a = i * step;
+    const pts: [number, number][] = [
+      [rf, a - step * 0.3],
+      [ra, a - step * 0.13],
+      [ra, a + step * 0.13],
+      [rf, a + step * 0.3],
+      [rf, a + step * 0.7],
+    ];
+    pts.forEach(([r, t], k) => {
+      const x = r * Math.cos(t);
+      const y = r * Math.sin(t);
+      if (i === 0 && k === 0) shape.moveTo(x, y);
+      else shape.lineTo(x, y);
+    });
+  }
+  shape.closePath();
+  const hole = new THREE.Path();
+  hole.absarc(0, 0, p.bore / 2, 0, Math.PI * 2, true);
+  shape.holes.push(hole);
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: p.thickness, bevelEnabled: false, curveSegments: 32 });
+  geo.rotateX(-Math.PI / 2);
+  const mesh = new THREE.Mesh(geo, mat(d.color, true));
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  const g = new THREE.Group();
+  g.add(mesh);
+  return g;
+}
+
 /** Dựng mô hình 3D (đơn vị mm) và đặt nằm giữa bàn in, đáy chạm z=0. */
 export function buildModel(template: TemplateId, d: DesignState): THREE.Group {
   const inner =
@@ -142,7 +182,9 @@ export function buildModel(template: TemplateId, d: DesignState): THREE.Group {
       ? buildPhoneStand(d)
       : template === "pen-holder"
         ? buildPenHolder(d)
-        : buildWallHook(d);
+        : template === "spur-gear"
+          ? buildSpurGear(d)
+          : buildWallHook(d);
   inner.updateMatrixWorld(true);
   const bb = new THREE.Box3().setFromObject(inner);
   const c = bb.getCenter(new THREE.Vector3());

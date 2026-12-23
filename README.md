@@ -23,7 +23,7 @@ Cần Node 20 trở lên.
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `/` | Trang chủ kiểu chat: ô mô tả, gợi ý mẫu, các thiết kế gần đây |
+| `/` | Trang chủ: "Bạn sẽ tạo ra gì?", ô mô tả, 5 lựa chọn (In 3D, Arduino, Thiết kế mạch, Phụ tùng cơ khí, Sản phẩm đầy đủ), các mục Xem gần đây, Các dự án của tôi, Chia sẻ với tôi, Mẫu cộng đồng |
 | `/studio` | Chat bên trái, bảng mẫu 3D bên phải (kiểu "artifact" của Vercel Chatbot): khung xem 3D, thanh kéo tham số, màu, vật liệu, kiểm tra in được, ước tính giá, chuyển qua lại giữa các phiên bản, khôi phục bản cũ, nút **Duyệt và đặt in** (chọn xưởng, số lượng, VietQR minh họa) |
 | `/orders` | Danh sách đơn và dòng thời gian: Bản nháp → Đang chỉnh sửa → Đã duyệt → Đã gửi xưởng → Đang in → Đang giao → Đã nhận hàng |
 | `/shop` | Cổng xưởng in: bảng Đơn mới / Đang in / Đã bàn giao, tải file STL, nhận hoặc từ chối đơn, nhập mã vận đơn |

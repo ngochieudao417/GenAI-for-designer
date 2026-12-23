@@ -58,8 +58,8 @@ export function mockAgent(template: TemplateId, cur: DesignState, input: string)
     }
   };
 
-  const widthKey = template === "phone-stand" ? "width" : template === "pen-holder" ? "diameter" : "plateWidth";
-  const heightKey = template === "phone-stand" ? "backHeight" : template === "pen-holder" ? "height" : "plateHeight";
+  const widthKey = { "phone-stand": "width", "pen-holder": "diameter", "wall-hook": "plateWidth", "spur-gear": "module" }[template];
+  const heightKey = { "phone-stand": "backHeight", "pen-holder": "height", "wall-hook": "plateHeight", "spur-gear": "thickness" }[template];
   const wallKey = def.wallKey;
 
   if (/(rộng hơn|to hơn|lớn hơn|rong hon|to hon)/.test(t)) scale(widthKey, 1.15);
@@ -109,6 +109,25 @@ export function mockAgent(template: TemplateId, cur: DesignState, input: string)
       if (v !== params.holes) {
         changes.push(`Số lỗ vít ${params.holes} → ${v}`);
         params.holes = v;
+      }
+    }
+  }
+
+  if (template === "spur-gear") {
+    const teeth = t.match(/(\d{1,2})\s*răng/);
+    if (teeth) {
+      const v = clamp(+teeth[1], 8, 60);
+      if (v !== params.teeth) {
+        changes.push(`Số răng ${params.teeth} → ${v}`);
+        params.teeth = v;
+      }
+    }
+    const bore = t.match(/lỗ\s*(?:trục\s*)?(\d{1,2}(?:[.,]\d)?)\s*mm/);
+    if (bore) {
+      const v = clamp(+bore[1].replace(",", "."), 2, 12);
+      if (v !== params.bore) {
+        changes.push(`Lỗ trục ${params.bore} → ${v} mm`);
+        params.bore = v;
       }
     }
   }
